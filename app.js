@@ -90,8 +90,16 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTpWvAB_
   }
 
   function buildPeople(csvText, cities) {
-    const rows = parseCSV(csvText);
+    let rows = parseCSV(csvText);
     if (!rows.length) return { people: [], missing: [] };
+    // Gdy CSV wklejono do arkusza jako tekst w jednej kolumnie, kazdy wiersz to caly wiersz CSV - parsujemy go jeszcze raz
+    if (rows[0].filter(v => String(v).trim() !== "").length === 1 && /[,;]/.test(rows[0][0])) {
+      rows = parseCSV(rows.map(r => r[0]).join("\n"));
+    }
+    // Separator srednik (np. plik zapisany w polskim Excelu)
+    if (rows[0].length === 1 && rows[0][0].includes(";")) {
+      rows = parseCSV(String(csvText).replace(/;/g, ","));
+    }
     const H = rows[0];
     const cName = findCol(H, ["imię i nazwisko", "imie i nazwisko", "imię", "name"]);
     const cBatch = findCol(H, ["batch", "edycja"]);
@@ -227,6 +235,7 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTpWvAB_
   }
 
   function renderStats() {
+    if (!$("stats")) return;
     const vis = visiblePeople();
     const cities = new Set();
     vis.forEach(p => p.locations.forEach(l => cities.add(l.key)));

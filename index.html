@@ -18,6 +18,7 @@
       --card: #ffffff;
       --accent: #ff5a36;
       --accent-soft: #ffe7e0;
+      --brand: #1f4bff; /* <- tu wpisz dokładny niebieski z Waszej strony */
       --radius: 14px;
     }
     * { box-sizing: border-box; }
@@ -39,7 +40,7 @@
       min-height: 0;
     }
     .head { padding: 22px 22px 14px; }
-    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); font-weight: 600; }
     h1 { font-size: 28px; line-height: 1.1; margin: 6px 0 6px; font-weight: 700; }
     .stats { color: var(--muted); font-size: 14px; }
     .controls { padding: 0 22px 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -115,7 +116,6 @@
     <div class="head">
       <div class="eyebrow">MD Fellowship</div>
       <h1>Gdzie są MD Fellows</h1>
-      <div class="stats" id="stats">Ładowanie…</div>
     </div>
     <div class="controls">
       <input id="search" class="search" type="search" placeholder="Szukaj po imieniu lub nazwisku…" autocomplete="off" aria-label="Szukaj osoby" />
