@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mapa MD Fellows</title>
-  <meta name="description" content="Gdzie są MD Fellows: interaktywna mapa społeczności MD Fellowship." />
+  <meta name="description" content="Gdzie są MD Fellows i partnerzy: interaktywna mapa społeczności MD Fellowship." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -46,9 +46,20 @@
     .controls { padding: 0 22px 14px; display: flex; flex-direction: column; gap: 12px; }
     .search {
       width: 100%; padding: 11px 14px; font: inherit; font-size: 15px;
-      border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+      border: 1.5px solid var(--brand); border-radius: 10px; background: var(--card); color: var(--ink);
     }
-    .search:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+    .search::placeholder { color: var(--muted); }
+    .search:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .segs { display: flex; background: #ecebe5; border-radius: 12px; padding: 4px; gap: 4px; }
+    .seg {
+      flex: 1; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 6px; border: 0; border-radius: 9px;
+      background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .seg[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(20,22,31,.12); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+    .dot-partner { background: var(--brand); }
+    .person .meta .dot { width: 7px; height: 7px; margin-right: 6px; vertical-align: 1px; }
+    .chips[hidden] { display: none; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
@@ -94,6 +105,7 @@
       background: var(--ink); color: #fff; margin-left: 6px; vertical-align: 2px;
     }
     .pop-desc { font-size: 13px; color: #3b3e4a; margin-top: 4px; line-height: 1.4; }
+    .badge-partner { background: var(--brand); }
     .pop-multi { font-size: 13px; color: #3b3e4a; margin-top: 4px; line-height: 1.4; }
 
     .loading {
@@ -119,11 +131,16 @@
       <h1>Gdzie są MD Fellows</h1>
     </div>
     <div class="controls">
+      <div class="segs" id="kinds" role="group" aria-label="Kogo pokazać">
+        <button class="seg" data-kind="fellows" aria-pressed="false"><span class="dot"></span>Fellows</button>
+        <button class="seg" data-kind="partners" aria-pressed="false"><span class="dot dot-partner"></span>Partnerzy</button>
+        <button class="seg" data-kind="all" aria-pressed="true">Wszyscy</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtr batchy" hidden></div>
       <input id="search" class="search" type="search" placeholder="Szukaj po imieniu lub nazwisku…" autocomplete="off" aria-label="Szukaj osoby" />
-      <div class="chips" id="chips" role="group" aria-label="Filtr batchy"></div>
     </div>
     <div class="list" id="list" aria-live="polite"></div>
-    <div class="foot">Kliknij osobę, żeby zobaczyć ją na mapie. Imię w okienku otwiera LinkedIna.</div>
+    <div class="foot">Kliknij osobę, żeby zobaczyć ją na mapie. Imię w okienku otwiera LinkedIna.<br><span class="dot"></span> MD Fellows &nbsp; <span class="dot dot-partner"></span> Partnerzy</div>
   </aside>
   <main style="position:relative;min-height:0">
     <div id="map"></div>
