@@ -145,10 +145,9 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTpWvAB_
   const $ = id => document.getElementById(id);
 
   const map = L.map("map", { zoomControl: true, worldCopyJump: true }).setView([50, 12], 4);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 18,
-    subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   const layer = L.layerGroup().addTo(map);
 
@@ -175,10 +174,10 @@ const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTpWvAB_
       : `<span class="pop-name">${esc(p.name)}</span>`;
     let multi = "";
     if (p.locations.length > 1) {
-      multi = `<div class="pop-multi">📍 Jest w dwóch miejscach: ${esc(p.locations.map(l => l.label).join(" i "))}</div>`;
+      multi = `<div class="pop-multi">Jest w dwóch miejscach: ${esc(p.locations.map(l => l.label).join(" i "))}</div>`;
     }
     const desc = p.desc ? `<div class="pop-desc">${esc(p.desc)}</div>` : "";
-    return `<div class="pop-person${p.id === highlightId ? " highlight" : ""}" data-id="${p.id}">${name}<span class="badge">${esc(p.batch)}</span>${desc}${multi}</div>`;
+    return `<div class="pop-person" data-id="${p.id}">${name}<span class="badge">${esc(p.batch)}</span>${desc}${multi}</div>`;
   }
 
   function popupHTML(group, highlightId) {

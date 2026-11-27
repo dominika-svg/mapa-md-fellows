@@ -82,9 +82,10 @@
     .leaflet-popup-content { margin: 14px 16px; font-family: "Space Grotesk", sans-serif; width: 300px !important; }
     .pop-city { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
     .pop-count { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .pop-list { max-height: 320px; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
+    .pop-list { max-height: 320px; overflow-y: auto; overflow-x: hidden; }
+    .pop-person:first-child { border-top: 0; }
+    .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(.92); }
     .pop-person { padding: 9px 0; border-top: 1px solid var(--line); }
-    .pop-person.highlight { background: var(--accent-soft); margin: 0 -8px; padding: 9px 8px; border-radius: 8px; }
     .pop-name { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; }
     a.pop-name:hover { color: var(--accent); text-decoration: underline; }
     .pop-name .li { font-size: 11px; font-weight: 700; color: #0a66c2; margin-left: 4px; }
@@ -93,7 +94,7 @@
       background: var(--ink); color: #fff; margin-left: 6px; vertical-align: 2px;
     }
     .pop-desc { font-size: 13px; color: #3b3e4a; margin-top: 4px; line-height: 1.4; }
-    .pop-multi { font-size: 12px; color: var(--accent); margin-top: 5px; font-weight: 500; }
+    .pop-multi { font-size: 13px; color: #3b3e4a; margin-top: 4px; line-height: 1.4; }
 
     .loading {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
