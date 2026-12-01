@@ -6,6 +6,7 @@ window.CITIES = {
   "warsaw": [52.2297, 21.0122, "Warszawa"],
   "krakow": [50.0647, 19.9450, "Kraków"],
   "cracow": [50.0647, 19.9450, "Kraków"],
+  "tarnowskie gory": [50.4455, 18.8615, "Tarnowskie Góry"],
   "wroclaw": [51.1079, 17.0385, "Wrocław"],
   "lodz": [51.7592, 19.4560, "Łódź"],
   "gniezno": [52.5348, 17.5826, "Gniezno"],
